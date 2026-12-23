@@ -70,6 +70,11 @@
     try { await navigator.clipboard.writeText(text + ' ' + url); toast('Skopiowano link'); } catch { toast(url); }
   });
 
+  $('invite').onclick = () => { $('qr').hidden = false; $('qrx').focus({ preventScroll: true }); };
+  const closeQr = () => { $('qr').hidden = true; $('invite').focus({ preventScroll: true }); };
+  $('qrx').onclick = closeQr; $('qr').onclick = e => { if (e.target === $('qr')) closeQr(); };
+  addEventListener('keydown', e => { if (e.code === 'Escape' && !$('qr').hidden) closeQr(); });
+
   // ---- sterowanie ----
   const map = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump' };
   const sync = () => { for (const k of ['l', 'r', 'jump']) input[k] = [...keys].some(c => map[c] === k); };

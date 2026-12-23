@@ -52,6 +52,7 @@ li.me{background:var(--red);color:#fff}li.gap{background:none;padding:0;min-heig
 .empty{font-size:15px;opacity:.8;text-align:center;padding:10px 0}
 #score{font-size:76px;line-height:.9;font-weight:800;text-align:center;color:var(--red)}
 #new{background:var(--red);color:#fff;border-radius:99px;padding:2px 16px;justify-self:center;font-weight:800}
+#qr img{width:min(100%,46dvh);height:auto;justify-self:center;background:#fff;border-radius:16px}
 .tip{font-size:15px;opacity:.85}
 #tools{position:absolute;top:8px;right:8px;display:flex;gap:6px}
 #tools button{width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:#062c3d99}
@@ -76,7 +77,7 @@ li.me{background:var(--red);color:#fff}li.gap{background:none;padding:0;min-heig
       <p id="warn" hidden></p>
       <button class="go">Graj</button>
       <div class="head"><b>Ranking</b><span class="net"></span></div><ol class="list"></ol>
-      <button type="button" class="alt share">Zaproś znajomych</button>
+      <button type="button" class="alt" id="invite">Zaproś znajomych</button>
       <p class="tip" id="how"></p>
     </form></div>
 
@@ -93,6 +94,13 @@ li.me{background:var(--red);color:#fff}li.gap{background:none;padding:0;min-heig
       <h1>Pauza</h1><button class="go" id="resume">Graj dalej</button><button class="alt" id="quit">Zakończ i zapisz wynik</button>
     </div></div>
 
+    <div id="qr" class="scr" role="dialog" aria-modal="true" aria-labelledby="qrh" hidden><div class="card">
+      <div class="head"><b id="qrh">Zeskanuj i graj</b></div>
+      <img src="qr.svg" alt="Kod QR z linkiem do gry" width="300" height="300">
+      <p>Nakieruj aparat drugiego telefonu na kod.</p>
+      <button class="go share">Wyślij link</button><button class="alt" id="qrx">Wróć</button>
+    </div></div>
+
     <div id="tools"><button id="mute" aria-label="Dźwięk"></button><button id="pause" aria-label="Pauza" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
   </div>
   <div id="pad">
@@ -100,5 +108,5 @@ li.me{background:var(--red);color:#fff}li.gap{background:none;padding:0;min-heig
     <div class="key" id="jump">Skok</div>
   </div>
 </div>
-<script src="game.js?v=1"></script><script src="rank.js?v=1"></script><script src="draw.js?v=1"></script><script src="app.js?v=1"></script>
+<script src="game.js?v=1"></script><script src="rank.js?v=1"></script><script src="draw.js?v=1"></script><script src="app.js?v=2"></script>
 </body></html>
