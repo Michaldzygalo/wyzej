@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<title>Wyżej!</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4f6c">
+<meta name="description" content="Skacz po lodowych piętrach, omijaj sople i kruki, wejdź wyżej niż znajomi.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Wyżej! Kto wejdzie najwyżej?">
+<meta property="og:description" content="Skacz po lodowej wieży i pobij rekord znajomych. Bez instalacji i bez konta.">
+<meta property="og:url" content="https://michaldzygalo.github.io/wyzej/"><meta property="og:image" content="https://michaldzygalo.github.io/wyzej/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Wyżej!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#0b4f6c;--deep2:#083a50;--ice:#dff5fb;--ink:#0a2c3b;--red:#e8412f;--red2:#a92417}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none;overflow:hidden}
+body{background:var(--deep);color:var(--ice);font:600 17px/1.3 "Baloo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;border-radius:14px;min-height:46px;padding:6px 16px;background:#ffffff22;font-weight:700}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#stage{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}
+#cv{display:block;border-radius:0}
+#pad{display:none;width:100%;max-width:560px;height:150px;padding:10px 12px 14px;gap:12px}
+.touch.play #pad{display:flex}
+#dir{flex:3;display:flex;gap:4px;touch-action:none}#jump{flex:2;touch-action:none}
+.key{display:grid;place-items:center;flex:1;border-radius:22px;background:var(--deep2);box-shadow:inset 0 -5px 0 #0003}
+.key.on{background:#17799f;box-shadow:none}
+#jump.key{background:var(--red);box-shadow:inset 0 -6px 0 var(--red2);font-size:21px;font-weight:800}#jump.on{background:#ff6a55;box-shadow:none}
+#dir .key:first-child{border-radius:22px 6px 6px 22px}#dir .key:last-child{border-radius:6px 22px 22px 6px}
+.key svg{width:38px;height:38px;fill:var(--ice);pointer-events:none}
+.scr{position:absolute;inset:0;display:grid;place-items:center;overflow-y:auto;touch-action:pan-y;padding:12px;background:#062c3d8c}
+.card{width:min(400px,100%);background:var(--ice);color:var(--ink);border-radius:26px;padding:18px 20px 20px;display:grid;gap:12px;box-shadow:0 8px 0 #06293999}
+h1{margin:0;font-size:54px;line-height:.95;font-weight:800;color:var(--red);text-align:center}
+.card p{margin:0;text-align:center}
+.go{background:var(--red);color:#fff;box-shadow:inset 0 -5px 0 var(--red2);font-size:22px;font-weight:800;min-height:58px}
+.alt{background:#bfe3ee;color:var(--ink)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+label{display:grid;gap:2px;font-size:15px}
+input{width:100%;min-height:50px;border:2px solid #7fb7c9;border-radius:14px;background:#fff;color:var(--ink);padding:4px 14px;font-size:20px;font-weight:700;user-select:text;-webkit-user-select:text}
+#warn{font-size:15px;color:var(--red2)}
+.head{display:flex;justify-content:space-between;align-items:baseline}.head b{font-size:19px;font-weight:800}.head span{font-size:14px;opacity:.75}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-variant-numeric:tabular-nums}
+li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 12px 3px 8px;border-radius:10px;background:#cbe9f2}
+li b{font-weight:800}li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li.me{background:var(--red);color:#fff}li.gap{background:none;padding:0;min-height:0;height:8px}
+.card ol{max-height:236px;overflow-y:auto}
+.empty{font-size:15px;opacity:.8;text-align:center;padding:10px 0}
+#score{font-size:76px;line-height:.9;font-weight:800;text-align:center;color:var(--red)}
+#new{background:var(--red);color:#fff;border-radius:99px;padding:2px 16px;justify-self:center;font-weight:800}
+.tip{font-size:15px;opacity:.85}
+#tools{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+#tools button{width:44px;min-height:44px;padding:0;display:grid;place-items:center;background:#062c3d99}
+#tools svg{width:22px;height:22px;fill:none;stroke:var(--ice);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#side{display:none}body:not(.play) #tools{display:none}
+#toast{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:var(--ice);color:var(--ink);border-radius:99px;padding:6px 18px;font-weight:700;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s;opacity:0;pointer-events:none}
+@media(min-width:900px) and (min-height:560px){.play #side{display:grid;gap:8px;align-content:start;position:absolute;left:calc(50% + 31.25dvh + 24px);top:64px;width:min(280px,calc(50% - 31.25dvh - 40px))}#side li{background:#ffffff1f}#side li.me{background:var(--red)}}
+@media(orientation:landscape) and (max-height:559px){.touch.play #pad{position:absolute;inset:auto 0 0 0;max-width:none;justify-content:space-between;pointer-events:none;height:46%}.touch #dir{flex:0 0 30%;pointer-events:auto}.touch #jump{flex:0 0 22%;pointer-events:auto}}
+@media(max-height:640px){h1{font-size:40px}.card{gap:8px;padding:12px 16px}.card ol{max-height:150px}#score{font-size:56px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<div id="app">
+  <div id="stage">
+    <canvas id="cv" aria-label="Lodowa wieża"></canvas>
+    <aside id="side"><div class="head"><b>Ranking</b><span class="net"></span></div><ol class="list"></ol></aside>
+    <div id="toast" role="status"></div>
+
+    <div id="start" class="scr"><form class="card" id="form">
+      <h1>Wyżej!</h1>
+      <p>Skacz po piętrach. Im większy rozpęd, tym wyższy skok.</p>
+      <label for="nick">Twój nick <input id="nick" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" required></label>
+      <p id="warn" hidden></p>
+      <button class="go">Graj</button>
+      <div class="head"><b>Ranking</b><span class="net"></span></div><ol class="list"></ol>
+      <button type="button" class="alt share">Zaproś znajomych</button>
+      <p class="tip" id="how"></p>
+    </form></div>
+
+    <div id="over" class="scr" hidden><div class="card">
+      <div><div id="score"></div><p id="sub"></p></div>
+      <div id="new" hidden>Nowy rekord!</div>
+      <p id="where"></p>
+      <button class="go" id="again">Jeszcze raz</button>
+      <div class="head"><b>Ranking</b><span class="net"></span></div><ol class="list"></ol>
+      <div class="row"><button class="alt" id="change">Zmień nick</button><button class="alt share">Wyślij wynik</button></div>
+    </div></div>
+
+    <div id="paused" class="scr" hidden><div class="card">
+      <h1>Pauza</h1><button class="go" id="resume">Graj dalej</button><button class="alt" id="quit">Zakończ i zapisz wynik</button>
+    </div></div>
+
+    <div id="tools"><button id="mute" aria-label="Dźwięk"></button><button id="pause" aria-label="Pauza" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  </div>
+  <div id="pad">
+    <div id="dir"><div class="key" id="kl"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></div><div class="key" id="kr"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></div></div>
+    <div class="key" id="jump">Skok</div>
+  </div>
+</div>
+<script src="game.js?v=1"></script><script src="rank.js?v=1"></script><script src="draw.js?v=1"></script><script src="app.js?v=1"></script>
+</body></html>
